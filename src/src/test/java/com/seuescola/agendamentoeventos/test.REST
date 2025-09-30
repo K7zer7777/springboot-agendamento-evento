@@ -1,0 +1,16 @@
+###
+
+GET http://localhost:8080/evento/all
+
+
+###
+
+POST http://localhost:8080/evento
+Content-Type: application/json
+
+{
+    "id": 3,
+     "nome": "nome teste",
+     "data": "2065-10-12",
+     "local": "casa da sua mãe"
+}

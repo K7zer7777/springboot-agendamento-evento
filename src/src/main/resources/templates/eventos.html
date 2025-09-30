@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Eventos</title>
+  </head>
+  <body>
+    <div th:switch="${eventos}">
+      <h2 th:case="null">Sem eventos cadastrados</h2>
+      <div th:case="*">
+        <h2>Eventos</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>data</th>
+              <th>local</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="evento : ${eventos}">
+              <td th:text="${evento.nome}"></td>
+              <td th:text="${evento.data}"></td>
+              <td th:text="${evento.local}"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>

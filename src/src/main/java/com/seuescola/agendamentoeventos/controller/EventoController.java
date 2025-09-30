@@ -2,39 +2,36 @@ package com.seuescola.agendamentoeventos.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import com.seuescola.agendamentoeventos.EventoRepository;
+
 import com.seuescola.agendamentoeventos.model.Evento;
+import com.seuescola.agendamentoeventos.service.EventoService;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/eventos") // localhost:8080/eventos
+@RequestMapping("/evento")
 public class EventoController {
 
     @Autowired
-    private EventoRepository repository;
+    private EventoService service;
 
-    
-    @GetMapping
+    @GetMapping("/all")
     public List<Evento> listar() {
-        return repository.findAll();
+        return service.listar();
     }
 
-    
     @GetMapping("/{id}")
     public Evento buscar(@PathVariable Long id) {
-        return repository.findById(id).orElse(null);
+        return service.buscar(id);
     }
 
-    
     @PostMapping
     public Evento adicionar(@RequestBody Evento evento) {
-        return repository.save(evento);
+        return service.adicionar(evento);
     }
 
-    
     @DeleteMapping("/{id}")
     public void deletar(@PathVariable Long id) {
-        repository.deleteById(id);
+        service.deletar(id);
     }
 }
